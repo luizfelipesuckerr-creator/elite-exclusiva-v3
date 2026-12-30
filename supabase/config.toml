@@ -1,0 +1,20 @@
+# Ambiente local (npx supabase start). Em produção, repita as opções de [auth] no painel do Supabase.
+project_id = "elite-exclusiva"
+
+[api]
+schemas = ["public"]
+max_rows = 1000
+
+[auth]
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/admin/redefinir-senha"]
+enable_signup = false
+minimum_password_length = 10
+
+[auth.email]
+enable_signup = false
+enable_confirmations = true
+
+[auth.email.template.recovery]
+subject = "Criar nova senha do painel"
+content_path = "./supabase/templates/recovery.html"
